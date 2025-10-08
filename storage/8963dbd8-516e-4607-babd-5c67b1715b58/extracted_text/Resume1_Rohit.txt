@@ -1,0 +1,13 @@
+Resume – Rohit Sharma (Matches JD)
+Summary: Java Developer with 3 years of experience in backend development using Spring Boot,
+Hibernate, and RESTful APIs.
+Technical Skills: Java, SQL, Spring Boot, Hibernate, JPA, Git, Maven, JUnit, Mockito, REST APIs
+Experience:
+Java Developer – XYZ Tech Pvt. Ltd. (2022–Present)
+- Developed microservices using Spring Boot and REST APIs.
+- Implemented Hibernate with PostgreSQL.
+- Wrote unit tests improving coverage to 85%.
+Software Engineer – ABC Solutions (2021–2022)
+- Built Java-based applications.
+- Automated builds with Maven and Git.
+Education: B.Tech CSE – Delhi University (2018–2021)

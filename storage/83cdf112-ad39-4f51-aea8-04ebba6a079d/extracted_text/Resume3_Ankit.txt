@@ -1,0 +1,12 @@
+Resume – Ankit Mehra (Does Not Match JD)
+Summary: Front-End Developer with 3 years of experience building websites and UIs using
+ReactJS, Angular, and JavaScript.
+Technical Skills: ReactJS, Angular, JavaScript, TypeScript, HTML, CSS, Tailwind, Git, Figma
+Experience:
+Front-End Engineer – Pixel Web Solutions (2022–Present)
+- Built responsive dashboards with ReactJS.
+- Improved UI performance by 25%.
+UI Developer – BrightApps (2020–2021)
+- Developed Angular-based SPAs.
+- Integrated APIs with Axios.
+Education: BCA – Amity University (2017–2020)

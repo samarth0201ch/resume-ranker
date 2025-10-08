@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Ranking System - AI-Powered Recruitment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0066FF;
+            --dark-bg: #0A0E27;
+            --dark-card: #151934;
+            --text-primary: #FFFFFF;
+            --text-secondary: #A0AEC0;
+            --accent-purple: #6366F1;
+            --success-green: #10B981;
+            --warning-orange: #F59E0B;
+            --error-red: #EF4444;
+            --border-color: #2D3748;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 40px 20px;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--dark-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--primary-blue);
+            box-shadow: 0 8px 24px rgba(0, 102, 255, 0.15);
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: var(--text-primary);
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            border: 2px dashed var(--border-color);
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            background: rgba(99, 102, 241, 0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .file-input-wrapper:hover {
+            border-color: var(--primary-blue);
+            background: rgba(0, 102, 255, 0.1);
+        }
+
+        .file-input-wrapper input[type="file"] {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            cursor: pointer;
+        }
+
+        .file-input-icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            opacity: 0.8;
+        }
+
+        .file-input-text {
+            color: var(--primary-blue);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .file-input-subtext {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .file-list {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        .file-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .file-list::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 3px;
+        }
+
+        .file-list::-webkit-scrollbar-thumb {
+            background: var(--primary-blue);
+            border-radius: 3px;
+        }
+
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background: var(--dark-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .file-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .file-name {
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+
+        .file-size {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-left: 15px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-purple));
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            box-shadow: 0 4px 12px rgba(0, 102, 255, 0.3);
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 102, 255, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .alert {
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+            border-left: 4px solid;
+        }
+
+        .alert-error {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--error-red);
+            border-color: var(--error-red);
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success-green);
+            border-color: var(--success-green);
+        }
+
+        .alert-info {
+            background: rgba(0, 102, 255, 0.1);
+            color: var(--primary-blue);
+            border-color: var(--primary-blue);
+        }
+
+        .jobs-section {
+            display: none;
+        }
+
+        .job-card {
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 25px;
+            background: rgba(99, 102, 241, 0.03);
+            transition: all 0.3s ease;
+        }
+
+        .job-card:hover {
+            border-color: var(--primary-blue);
+            background: rgba(0, 102, 255, 0.05);
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .job-id {
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            background: rgba(0, 0, 0, 0.3);
+            padding: 8px 16px;
+            border-radius: 6px;
+        }
+
+        .status-badge {
+            padding: 8px 20px;
+            border-radius: 24px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-pending {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--warning-orange);
+            border: 1px solid var(--warning-orange);
+        }
+
+        .status-processing {
+            background: rgba(0, 102, 255, 0.15);
+            color: var(--primary-blue);
+            border: 1px solid var(--primary-blue);
+        }
+
+        .status-completed {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success-green);
+            border: 1px solid var(--success-green);
+        }
+
+        .status-failed {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--error-red);
+            border: 1px solid var(--error-red);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-blue), var(--accent-purple));
+            transition: width 0.5s ease;
+            box-shadow: 0 0 10px rgba(0, 102, 255, 0.5);
+        }
+
+        .job-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            border-color: var(--primary-blue);
+            transform: translateY(-2px);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .results-section {
+            margin-top: 25px;
+        }
+
+        .resume-result {
+            border-left: 4px solid var(--primary-blue);
+            padding: 20px;
+            margin-bottom: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .resume-result:hover {
+            background: rgba(0, 102, 255, 0.05);
+            transform: translateX(5px);
+        }
+
+        .resume-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .resume-name {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+        }
+
+        .score {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--success-green), var(--primary-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            padding: 5px 15px;
+            border: 2px solid var(--success-green);
+            border-radius: 8px;
+        }
+
+        .justification {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            white-space: pre-line;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top: 4px solid var(--primary-blue);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border-color);
+            box-shadow: none;
+            margin-top: 15px;
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--primary-blue);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .card {
+                padding: 25px;
+            }
+
+            .job-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 AI Resume Ranking System</h1>
+            <p>Upload resumes and job descriptions to get intelligent, AI-powered candidate rankings</p>
+        </div>
+
+        <!-- Upload Section -->
+        <div class="card upload-section" id="uploadSection">
+            <h2 class="section-title">Upload Files</h2>
+            
+            <div id="alertContainer"></div>
+
+            <form id="uploadForm">
+                <!-- Resumes Upload -->
+                <div class="form-group">
+                    <label>📄 Resume Files (Maximum 30 files, 4MB each)</label>
+                    <div class="file-input-wrapper">
+                        <input type="file" id="resumesInput" multiple accept=".pdf,.txt,.docx">
+                        <div class="file-input-icon">📁</div>
+                        <p class="file-input-text">Click or drag resume files here</p>
+                        <p class="file-input-subtext">Supports PDF, TXT, DOCX formats</p>
+                    </div>
+                    <div id="resumesList" class="file-list" style="display: none;"></div>
+                </div>
+
+                <!-- Job Description Upload -->
+                <div class="form-group">
+                    <label>📋 Job Description</label>
+                    <div class="file-input-wrapper">
+                        <input type="file" id="jobDescInput" accept=".pdf,.txt,.docx">
+                        <div class="file-input-icon">📋</div>
+                        <p class="file-input-text">Click or drag job description here</p>
+                        <p class="file-input-subtext">Supports PDF, TXT, DOCX formats</p>
+                    </div>
+                    <div id="jobDescInfo" style="margin-top: 15px; display: none;"></div>
+                </div>
+
+                <button type="submit" class="btn" id="submitBtn" disabled>
+                    🚀 Start AI Ranking
+                </button>
+            </form>
+        </div>
+
+        <!-- Jobs Section -->
+        <div class="card jobs-section" id="jobsSection">
+            <h2 class="section-title">Active Jobs</h2>
+            <div id="jobsList"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8000/api/v1';
+        let activeJobs = new Map();
+        let pollIntervals = new Map();
+
+        // DOM Elements
+        const resumesInput = document.getElementById('resumesInput');
+        const jobDescInput = document.getElementById('jobDescInput');
+        const resumesList = document.getElementById('resumesList');
+        const jobDescInfo = document.getElementById('jobDescInfo');
+        const submitBtn = document.getElementById('submitBtn');
+        const uploadForm = document.getElementById('uploadForm');
+        const alertContainer = document.getElementById('alertContainer');
+        const jobsSection = document.getElementById('jobsSection');
+        const jobsList = document.getElementById('jobsList');
+
+        // File input handlers
+        resumesInput.addEventListener('change', (e) => {
+            const files = Array.from(e.target.files);
+            if (files.length > 0) {
+                displayResumesList(files);
+                resumesList.style.display = 'block';
+            } else {
+                resumesList.style.display = 'none';
+            }
+            checkFormValidity();
+        });
+
+        jobDescInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                jobDescInfo.innerHTML = `<div class="file-item"><span class="file-name">📄 ${file.name}</span><span class="file-size">${formatFileSize(file.size)}</span></div>`;
+                jobDescInfo.style.display = 'block';
+            } else {
+                jobDescInfo.style.display = 'none';
+            }
+            checkFormValidity();
+        });
+
+        // Display resumes list
+        function displayResumesList(files) {
+            resumesList.innerHTML = files.map(file => 
+                `<div class="file-item">
+                    <span class="file-name">📄 ${file.name}</span>
+                    <span class="file-size">${formatFileSize(file.size)}</span>
+                </div>`
+            ).join('');
+        }
+
+        // Format file size
+        function formatFileSize(bytes) {
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+        }
+
+        // Check form validity
+        function checkFormValidity() {
+            const hasResumes = resumesInput.files.length > 0;
+            const hasJobDesc = jobDescInput.files.length > 0;
+            submitBtn.disabled = !(hasResumes && hasJobDesc);
+        }
+
+        // Show alert
+        function showAlert(message, type = 'info') {
+            alertContainer.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+            setTimeout(() => {
+                alertContainer.innerHTML = '';
+            }, 6000);
+        }
+
+        // Form submission
+        uploadForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData();
+            
+            // Add resumes
+            Array.from(resumesInput.files).forEach(file => {
+                formData.append('resumes', file);
+            });
+            
+            // Add job description
+            formData.append('job_description', jobDescInput.files[0]);
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '⏳ Uploading & Processing...';
+
+            try {
+                const response = await fetch(`${API_BASE}/jobs/rank`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showAlert(`✅ Job created successfully! Job ID: ${data.job_id}`, 'success');
+                    
+                    // Reset form
+                    uploadForm.reset();
+                    resumesList.style.display = 'none';
+                    jobDescInfo.style.display = 'none';
+                    
+                    // Add to active jobs and start tracking
+                    addJobToList(data.job_id);
+                    startJobTracking(data.job_id);
+                    
+                    // Show jobs section
+                    jobsSection.style.display = 'block';
+                } else {
+                    showAlert(`❌ Error: ${data.detail}`, 'error');
+                }
+            } catch (error) {
+                showAlert(`❌ Failed to connect to server. Please ensure the backend is running.`, 'error');
+                console.error(error);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '🚀 Start AI Ranking';
+            }
+        });
+
+        // Add job to list
+        function addJobToList(jobId) {
+            const jobCard = document.createElement('div');
+            jobCard.className = 'job-card';
+            jobCard.id = `job-${jobId}`;
+            jobCard.innerHTML = `
+                <div class="job-header">
+                    <div class="job-id">Job ID: ${jobId}</div>
+                    <span class="status-badge status-pending">Pending</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 0%"></div>
+                </div>
+                <div class="job-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">-</div>
+                        <div class="stat-label">Total Resumes</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">-</div>
+                        <div class="stat-label">Completed</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">-</div>
+                        <div class="stat-label">Failed</div>
+                    </div>
+                </div>
+                <div class="results-section" style="display: none;"></div>
+                <button class="btn btn-secondary" onclick="viewResults('${jobId}')" style="display: none;">
+                    📊 View Detailed Results
+                </button>
+            `;
+            jobsList.insertBefore(jobCard, jobsList.firstChild);
+        }
+
+        // Start job tracking
+        function startJobTracking(jobId) {
+            const interval = setInterval(async () => {
+                try {
+                    const response = await fetch(`${API_BASE}/jobs/${jobId}`);
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        updateJobCard(jobId, data);
+
+                        if (data.status === 'completed' || data.status === 'failed') {
+                            clearInterval(interval);
+                            pollIntervals.delete(jobId);
+
+                            if (data.status === 'completed') {
+                                loadJobResults(jobId);
+                            }
+                        }
+                    }
+                } catch (error) {
+                    console.error('Error fetching job status:', error);
+                }
+            }, 2000); // Poll every 2 seconds
+
+            pollIntervals.set(jobId, interval);
+        }
+
+        // Update job card with status
+        function updateJobCard(jobId, data) {
+            const jobCard = document.getElementById(`job-${jobId}`);
+            if (!jobCard) return;
+
+            const statusBadge = jobCard.querySelector('.status-badge');
+            statusBadge.textContent = data.status;
+            statusBadge.className = `status-badge status-${data.status}`;
+
+            const stats = jobCard.querySelectorAll('.stat-value');
+            stats[0].textContent = data.total_resumes;
+            stats[1].textContent = data.completed_resumes;
+            stats[2].textContent = data.failed_resumes;
+
+            const progress = data.total_resumes > 0 
+                ? (data.completed_resumes / data.total_resumes) * 100 
+                : 0;
+            
+            const progressFill = jobCard.querySelector('.progress-fill');
+            progressFill.style.width = `${progress}%`;
+        }
+
+        // Load job results
+        async function loadJobResults(jobId) {
+            try {
+                const response = await fetch(`${API_BASE}/jobs/${jobId}/results`);
+                const data = await response.json();
+
+                if (response.ok) {
+                    displayResults(jobId, data);
+                }
+            } catch (error) {
+                console.error('Error loading results:', error);
+            }
+        }
+
+        // Display results
+        function displayResults(jobId, data) {
+            const jobCard = document.getElementById(`job-${jobId}`);
+            if (!jobCard) return;
+
+            const resultsSection = jobCard.querySelector('.results-section');
+            const viewBtn = jobCard.querySelector('.btn-secondary');
+
+            if (data.resumes && data.resumes.length > 0) {
+                const topResumes = data.resumes.slice(0, 3); // Show top 3
+
+                resultsSection.innerHTML = `
+                    <h3 style="margin-bottom: 20px; color: var(--text-primary);">🏆 Top Candidates</h3>
+                    ${topResumes.map((resume, index) => `
+                        <div class="resume-result">
+                            <div class="resume-header">
+                                <span class="resume-name">#${index + 1} ${resume.original_filename}</span>
+                                <span class="score">${resume.ranking_result?.score || 'N/A'}/10</span>
+                            </div>
+                            <div class="justification">
+                                ${resume.ranking_result?.justification || 'No justification available'}
+                            </div>
+                        </div>
+                    `).join('')}
+                `;
+
+                resultsSection.style.display = 'block';
+                viewBtn.style.display = 'block';
+            }
+        }
+
+        // View full results
+        function viewResults(jobId) {
+            window.open(`results.html?job_id=${jobId}`, '_blank');
+        }
+    </script>
+</body>
+</html>

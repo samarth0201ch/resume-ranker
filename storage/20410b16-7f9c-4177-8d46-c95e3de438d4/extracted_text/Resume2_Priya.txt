@@ -1,0 +1,14 @@
+Resume – Priya Verma (Matches JD)
+Summary: Result-driven Java developer with 3 years of experience in backend development using
+Spring Boot, REST APIs, and databases.
+Technical Skills: Java 11, Spring Boot, Hibernate, JPA, REST APIs, SQL, Git, Maven, Jenkins,
+Docker, JUnit, Mockito
+Experience:
+Backend Developer – InnovateTech (2022–Present)
+- Built RESTful microservices with Spring Boot.
+- Optimized SQL queries (30% faster).
+- Deployed apps on AWS with CI/CD pipelines.
+Java Developer – CodeWorks (2020–2022)
+- Developed backend modules in Java and Spring Boot.
+- Designed APIs for authentication & authorization.
+Education: B.E. IT – Pune University (2016–2020)

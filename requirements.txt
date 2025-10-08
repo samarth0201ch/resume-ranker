@@ -1,0 +1,22 @@
+# Web Framework
+fastapi
+uvicorn[standard]
+python-multipart
+
+# Database
+motor
+pymongo
+pydantic
+pydantic-settings
+
+# Document Processing
+PyMuPDF
+
+# LLM Orchestration
+llama-index
+llama-index-core
+llama-index-llms-openai
+
+# Utilities
+python-dotenv
+aiofiles
